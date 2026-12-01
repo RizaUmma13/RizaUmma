@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riza Umma Mustika | Project Finance &amp; Sustainable Economics</title>
+<meta name="description" content="Riza Umma Mustika, MPS Candidate in Applied Economics and Management at Cornell University. Finance and strategy professional in large-scale hydropower project finance.">
+<style>
+  :root{
+    --ink:#1b2430; --muted:#5b6675; --line:#e3e7ec; --bg:#ffffff; --soft:#f5f7f9;
+    --accent:#1f5f5b; --accent-soft:#e6f0ef; --max:960px; --nav-h:60px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);
+    backdrop-filter:saturate(180%) blur(8px);-webkit-backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+  .brand{font-weight:700;letter-spacing:.2px;text-decoration:none;color:var(--ink)}
+  .menu{display:flex;gap:4px;list-style:none}
+  .menu a{display:block;padding:8px 12px;text-decoration:none;color:var(--muted);font-size:15px;border-radius:6px}
+  .menu a:hover,.menu a.active{color:var(--accent);background:var(--accent-soft)}
+  .toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;width:42px;height:38px;cursor:pointer}
+  .toggle span,.toggle span::before,.toggle span::after{display:block;width:18px;height:2px;background:var(--ink);margin:0 auto;position:relative;content:""}
+  .toggle span::before{position:absolute;top:-6px}.toggle span::after{position:absolute;top:6px}
+  @media (max-width:720px){
+    .toggle{display:block}
+    .menu{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;
+      background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 14px}
+    .menu.open{display:flex}
+    .menu a{padding:12px;font-size:16px}
+  }
+
+  /* Hero */
+  .hero{padding:56px 0 48px;background:linear-gradient(180deg,var(--soft),#fff)}
+  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.6px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5.5vw,48px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.5px}
+  .title{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:34ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#174a47}
+  .btn.ghost{color:var(--accent);background:#fff}
+  .btn.ghost:hover{background:var(--accent-soft)}
+  .photo{width:100%;max-width:320px;aspect-ratio:4/5;justify-self:end;border-radius:14px;overflow:hidden;
+    background:var(--accent-soft);box-shadow:0 10px 30px rgba(27,36,48,.12)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:42% 30%;display:block}
+  .photo .ph{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--accent)}
+  .photo.missing img{display:none}.photo.missing .ph{display:flex}
+  @media (max-width:720px){
+    .hero{padding:32px 0 36px}
+    .hero .wrap{grid-template-columns:1fr;gap:24px}
+    .photo{order:-1;justify-self:start;max-width:180px;border-radius:50%;aspect-ratio:1}
+    .photo img{object-position:42% 36%}
+  }
+
+  /* Sections */
+  section.block{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin-bottom:24px;letter-spacing:-.2px}
+  h2::after{content:"";display:block;width:36px;height:3px;background:var(--accent);margin-top:10px;border-radius:2px}
+  .about p{font-size:18px;max-width:68ch;color:#2c3643}
+
+  .item{display:grid;grid-template-columns:200px 1fr;gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none}
+  .meta{color:var(--muted);font-size:14px}
+  .meta .dates{font-weight:600;color:var(--ink);display:block}
+  .item h3{font-size:18px;line-height:1.35}
+  .item .org{color:var(--accent);font-weight:600;font-size:15px;margin:2px 0 8px}
+  .item ul{padding-left:18px}
+  .item li{margin:6px 0;color:#2c3643}
+  .item p.note{color:#2c3643;margin-top:4px}
+  @media (max-width:720px){.item{grid-template-columns:1fr;gap:4px}}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+  .tags li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:15px}
+  .tags li b{font-weight:600;color:var(--accent)}
+  .tag-group+ .tag-group{margin-top:22px}
+  .tag-group h3{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:10px}
+
+  .contact-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);word-break:break-word}
+  .card:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .card small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+  .card span{color:var(--accent);font-weight:600}
+
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top">Riza Umma Mustika</a>
+    <button class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Project Finance · Clean Energy · Strategy</p>
+        <h1>Riza Umma Mustika</h1>
+        <p class="title">MPS Candidate, Applied Economics and Management at Cornell University (SC Johnson College of Business, Dyson School)</p>
+        <div class="cta">
+          <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">View résumé (PDF)</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="photo" id="photo">
+        <img src="profile.jpg" alt="Portrait of Riza Umma Mustika" width="643" height="900"
+             onerror="this.parentNode.classList.add('missing')">
+        <div class="ph" aria-hidden="true">RU</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I am a finance and strategy professional with eight years of experience across audit, corporate finance, and project finance. Most recently, I led financial feasibility, project finance modelling, and multi-source capital raising for a 9,000 MW hydropower project (~US$20 billion) in Indonesia. I am now pursuing an MPS in Applied Economics and Management at Cornell, concentrating in Sustainable Business and Economic Policy as an LPDP scholar, and I am a Certified Financial Planner.</p>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+
+      <article class="item">
+        <div class="meta"><span class="dates">Feb 2022 – Jul 2026</span>Jakarta, Indonesia</div>
+        <div>
+          <h3>Finance, Strategy, and Operations Manager</h3>
+          <p class="org">PT Kayan Hydro Energy</p>
+          <ul>
+            <li>Led financial feasibility and investment strategy for a 9,000 MW hydropower project (~US$20 billion), from pre-feasibility to EPC preparation, building project finance models (IRR, NPV, DSCR, sensitivities).</li>
+            <li>Arranged multi-source capital raising across EPC investors, senior/mezzanine debt, DFIs and ECAs, and presented decision memos to the Investment Committee, Board of Directors and Board of Commissioners.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta"><span class="dates">2021</span>Malang, Indonesia</div>
+        <div>
+          <h3>Asst. Finance Business Partner Manager, Customer Development</h3>
+          <p class="org">PT Unilever Indonesia Tbk.</p>
+          <ul>
+            <li>Supported decision-making for 35+ distributors in the Malang and Sembrani areas through financial analysis and customer profitability evaluation.</li>
+            <li>Reduced overdue accounts by ~26% (IDR 6 billion) and achieved ~98% of target collections (IDR 132 billion).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta"><span class="dates">Jul 2020 – May 2021</span>Jakarta, Indonesia</div>
+        <div>
+          <h3>Senior Associate, Audit</h3>
+          <p class="org">KAP Imelda &amp; Rekan (Deloitte Indonesia)</p>
+          <ul>
+            <li>Managed full audit engagements and led teams of 4–12 associates, overseeing 20+ audits across construction, mining and manufacturing.</li>
+            <li>Managed 5+ corporate action projects, including local and global bond issuances, with no adverse findings in Deloitte SEA and Global practice reviews.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta"><span class="dates">Jan 2018 – Jun 2020</span>Jakarta, Indonesia</div>
+        <div>
+          <h3>Junior Associate, Audit</h3>
+          <p class="org">KAP Imelda &amp; Rekan (Deloitte Indonesia)</p>
+          <ul>
+            <li>Performed audit procedures including cycle understanding, fluctuation analysis, substantive analytics and tests of details.</li>
+            <li>Promoted to Senior Associate, rated as "exceeding performance expectation &amp; delivering exceptional value to Client and Firm."</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+
+      <article class="item">
+        <div class="meta"><span class="dates">Aug 2026 – May 2027</span>Ithaca, New York</div>
+        <div>
+          <h3>Master of Professional Studies, Applied Economics and Management</h3>
+          <p class="org">Cornell University, SC Johnson College of Business (Dyson School)</p>
+          <ul>
+            <li>Concentration: Sustainable Business and Economic Policy. Funded by the LPDP (Indonesia Endowment Fund for Education) Scholarship.</li>
+            <li>Client-based capstone with Climate Bonds Initiative on climate finance and the agri-food sector.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta"><span class="dates">Jul 2013 – May 2017</span>Surabaya, Indonesia</div>
+        <div>
+          <h3>Bachelor of Accounting</h3>
+          <p class="org">Airlangga University</p>
+          <p class="note">Cum Laude, GPA 3.58 / 4.00.</p>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="meta"><span class="dates">2023</span>Jakarta, Indonesia</div>
+        <div>
+          <h3>Certified Financial Planner (CFP)</h3>
+          <p class="org">FPSB Indonesia</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="tag-group">
+        <h3>Finance</h3>
+        <ul class="tags">
+          <li>Financial Modelling</li>
+          <li>Project Finance (IRR · NPV · DSCR)</li>
+          <li>Capital Raising &amp; Funding Strategy</li>
+          <li>Investment Feasibility</li>
+          <li>Audit &amp; Assurance</li>
+          <li>Financial Planning (CFP)</li>
+        </ul>
+      </div>
+      <div class="tag-group">
+        <h3>Tools</h3>
+        <ul class="tags">
+          <li>Python</li>
+          <li>Stata</li>
+          <li>Power BI</li>
+          <li>SAP</li>
+          <li>Microsoft Office</li>
+          <li>Accurate Online &amp; Desktop</li>
+        </ul>
+      </div>
+      <div class="tag-group">
+        <h3>Languages</h3>
+        <ul class="tags">
+          <li><b>Indonesian</b> · native</li>
+          <li><b>English</b> · fluent</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact-list">
+        <a class="card" href="mailto:rizaummamustika@gmail.com"><small>Email</small><span>rizaummamustika@gmail.com</span></a>
+        <a class="card" href="https://www.linkedin.com/in/riza-umma-m-88421493/" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/riza-umma-m-88421493</span></a>
+        <a class="card" href="resume.pdf" target="_blank" rel="noopener"><small>Résumé</small><span>Download PDF</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Riza Umma Mustika · Ithaca, New York</div>
+</footer>
+
+<script>
+  (function(){
+    var btn=document.querySelector('.toggle'), menu=document.getElementById('menu');
+    btn.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    menu.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    });
+    // highlight the section in view
+    var links=[].slice.call(menu.querySelectorAll('a'));
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+en.target.id);});
+          }
+        });
+      },{rootMargin:'-45% 0px -50% 0px'});
+      links.forEach(function(l){var s=document.querySelector(l.getAttribute('href')); if(s) io.observe(s);});
+      // at the very bottom, the last section (Contact) is the one in view
+      window.addEventListener('scroll',function(){
+        if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+          links.forEach(function(l){l.classList.toggle('active',l===links[links.length-1]);});
+        }
+      },{passive:true});
+    }
+    document.getElementById('yr').textContent=new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
